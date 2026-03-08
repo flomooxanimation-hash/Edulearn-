@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no"/>
+<title>EduLearn – Smart AI Learning</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Baloo+2:wght@700;800;900&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --p:#6d28d9;--pd:#4c1d95;--pl:#ede9fe;
+  --g:#10b981;--r:#ef4444;--pk:#ec4899;--cy:#06b6d4;--y:#f59e0b;
+  --bg:#f5f3ff;--sur:#fff;--sb:#0f0022;
+  --tx:#1e1b4b;--mu:#6b7280;--bo:#e5e7eb;
+  --rad:14px;--sh:0 2px 16px rgba(109,40,217,.09);
+}
+*{-webkit-tap-highlight-color:transparent;}
+body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--tx);display:flex;min-height:100vh;overflow-x:hidden;}
+
+/* SETUP */
+#setup{position:fixed;inset:0;background:linear-gradient(135deg,#0f0022,#3b0764,#6d28d9);display:flex;align-items:center;justify-content:center;z-index:9999;padding:16px;}
+.sbox{background:#fff;border-radius:20px;padding:24px 20px;max-width:370px;width:100%;}
+.sbox .logo{text-align:center;font-size:2.6rem;margin-bottom:4px;}
+.sbox h2{text-align:center;font-family:'Baloo 2',cursive;font-size:1.4rem;color:var(--p);margin-bottom:4px;}
+.sbox .sub{text-align:center;font-size:.78rem;color:var(--mu);line-height:1.5;margin-bottom:14px;}
+.steps-box{background:#f5f3ff;border-radius:12px;padding:12px 14px;margin-bottom:14px;}
+.steps-box h3{font-family:'Baloo 2',cursive;color:var(--p);font-size:.84rem;margin-bottom:8px;}
+.step{display:flex;gap:9px;align-items:flex-start;margin-bottom:7px;font-size:.78rem;line-height:1.5;}
+.sn{width:20px;height:20px;border-radius:50%;background:var(--p);color:#fff;font-weight:900;font-size:.65rem;display:grid;place-items:center;flex-shrink:0;margin-top:1px;}
+.s-inp{width:100%;border:2px solid var(--bo);border-radius:10px;padding:10px 12px;font-family:'Nunito',sans-serif;font-weight:700;font-size:.85rem;outline:none;margin-bottom:9px;color:var(--tx);}
+.s-inp:focus{border-color:var(--p);}
+.s-btn{width:100%;padding:11px;background:linear-gradient(135deg,var(--p),#a855f7);color:#fff;border:none;border-radius:10px;font-family:'Nunito',sans-serif;font-weight:900;font-size:.88rem;cursor:pointer;}
+.s-skip{display:block;text-align:center;margin-top:8px;font-size:.72rem;color:var(--p);font-weight:700;cursor:pointer;text-decoration:underline;}
+
+/* TOAST */
+#toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%) translateY(20px);background:#1e1b4b;color:#fff;padding:8px 18px;border-radius:100px;font-weight:700;font-size:.78rem;z-index:9000;opacity:0;transition:all .3s;pointer-events:none;white-space:nowrap;}
+
+/* MODAL */
+#modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:800;align-items:center;justify-content:center;padding:14px;}
+#modal.on{display:flex;}
+.mbox{background:var(--sur);border-radius:20px;padding:22px;max-width:380px;width:100%;max-height:90vh;overflow-y:auto;scrollbar-width:none;position:relative;animation:up .3s ease;}
+.mbox::-webkit-scrollbar{display:none;}
+.mx{position:absolute;top:11px;right:12px;background:none;border:none;font-size:1.25rem;cursor:pointer;color:var(--mu);}
+.mbox h2{font-family:'Baloo 2',cursive;font-size:1.28rem;text-align:center;margin-bottom:3px;}
+.msub{text-align:center;font-size:.76rem;color:var(--mu);margin-bottom:13px;}
+.prow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:13px;}
+.pc{border:2px solid var(--bo);border-radius:11px;padding:10px;text-align:center;cursor:pointer;transition:all .18s;position:relative;}
+.pc.sel{border-color:var(--p);background:var(--pl);}
+.pc .best{position:absolute;top:-8px;left:50%;transform:translateX(-50%);background:var(--p);color:#fff;font-size:.53rem;font-weight:900;padding:1px 8px;border-radius:100px;white-space:nowrap;}
+.pc .price{font-family:'Baloo 2',cursive;font-size:1.4rem;font-weight:900;color:var(--p);}
+.pc .price sub{font-size:.68rem;font-weight:700;color:var(--mu);}
+.pc .pdesc{font-size:.63rem;color:var(--mu);margin-top:2px;}
+.flist{display:flex;flex-direction:column;gap:5px;margin-bottom:13px;}
+.fi{display:flex;align-items:center;gap:8px;font-size:.77rem;font-weight:700;}
+.paybtn{width:100%;padding:11px;background:linear-gradient(135deg,#f59e0b,#ef4444);color:#fff;border:none;border-radius:9px;font-family:'Nunito',sans-serif;font-weight:900;font-size:.87rem;cursor:pointer;}
+.pnote{text-align:center;font-size:.62rem;color:var(--mu);margin-top:5px;}
+.carea{margin-top:11px;border-top:1px solid var(--bo);padding-top:10px;}
+.carea label{font-size:.68rem;color:var(--mu);font-weight:700;display:block;margin-bottom:5px;}
+.crow{display:flex;gap:6px;}
+.cinp2{flex:1;border:2px solid var(--bo);border-radius:8px;padding:7px 10px;font-family:'Nunito',sans-serif;font-weight:700;font-size:.78rem;outline:none;}
+.cinp2:focus{border-color:var(--p);}
+.cgo{padding:7px 12px;background:var(--p);color:#fff;border:none;border-radius:8px;font-family:'Nunito',sans-serif;font-weight:800;font-size:.76rem;cursor:pointer;}
+
+/* OVERLAY */
+#ovr{display:none;position:fixed;inset:0;background:rgba(0,0,0,.38);z-index:290;}
+#ovr.on{display:block;}
+
+/* SIDEBAR */
+#sb{width:210px;background:var(--sb);position:fixed;top:0;left:0;bottom:0;z-index:300;display:flex;flex-direction:column;overflow-y:auto;scrollbar-width:none;transition:transform .26s;}
+#sb::-webkit-scrollbar{display:none;}
+.sb-logo{padding:15px 12px 11px;display:flex;align-items:center;gap:8px;border-bottom:1px solid rgba(255,255,255,.06);}
+.sb-ico{width:29px;height:29px;background:linear-gradient(135deg,var(--p),var(--pk));border-radius:8px;display:grid;place-items:center;font-size:.88rem;flex-shrink:0;}
+.sb-name{font-family:'Baloo 2',cursive;font-size:1.1rem;font-weight:900;color:#fff;}
+.sb-badge{padding:1px 6px;border-radius:5px;font-size:.52rem;font-weight:900;margin-left:2px;}
+.badge-fr{background:rgba(255,255,255,.1);color:rgba(255,255,255,.6);}
+.badge-pr{background:linear-gradient(135deg,#f59e0b,#ef4444);color:#fff;}
+.sb-nav{flex:1;padding:7px;display:flex;flex-direction:column;gap:2px;}
+.sb-sec{font-size:.53rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.18);font-weight:800;padding:8px 9px 3px;}
+.sb-item{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:9px;cursor:pointer;color:rgba(255,255,255,.42);font-weight:700;font-size:.78rem;transition:all .18s;border:none;background:none;width:100%;text-align:left;font-family:'Nunito',sans-serif;}
+.sb-item:hover,.sb-item:active{background:rgba(255,255,255,.08);color:rgba(255,255,255,.85);}
+.sb-item.on{background:linear-gradient(135deg,var(--p),#a855f7);color:#fff;}
+.sb-lock{margin-left:auto;font-size:.51rem;font-weight:900;background:rgba(245,158,11,.14);color:#f59e0b;padding:1px 5px;border-radius:4px;}
+.sb-up{margin:6px;border:1px solid rgba(245,158,11,.25);border-radius:11px;padding:10px;text-align:center;background:rgba(245,158,11,.06);}
+.sb-up h4{color:#f59e0b;font-family:'Baloo 2',cursive;font-size:.8rem;font-weight:900;margin-bottom:2px;}
+.sb-up p{color:rgba(255,255,255,.38);font-size:.62rem;line-height:1.35;margin-bottom:6px;}
+.sb-ubtn{width:100%;background:linear-gradient(135deg,#f59e0b,#ef4444);color:#fff;border:none;border-radius:7px;padding:6px;font-family:'Nunito',sans-serif;font-weight:900;font-size:.72rem;cursor:pointer;}
+.sb-bot{padding:8px 7px;border-top:1px solid rgba(255,255,255,.06);}
+.sb-bot label{font-size:.54rem;color:rgba(255,255,255,.22);font-weight:700;text-transform:uppercase;letter-spacing:.06em;display:block;margin-bottom:3px;}
+.gsel{width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09);color:#fff;border-radius:8px;padding:6px 8px;font-family:'Nunito',sans-serif;font-weight:700;font-size:.76rem;outline:none;cursor:pointer;}
+.gsel option{background:#0f0022;}
+
+/* MAIN */
+#main{margin-left:210px;flex:1;display:flex;flex-direction:column;min-width:0;}
+.topbar{background:var(--sur);padding:9px 15px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--bo);position:sticky;top:0;z-index:200;gap:7px;}
+.hbtn{display:none;background:none;border:none;font-size:1.2rem;cursor:pointer;color:var(--tx);padding:2px;}
+.pg-title{font-family:'Baloo 2',cursive;font-size:.93rem;font-weight:900;white-space:nowrap;}
+.top-right{display:flex;align-items:center;gap:6px;}
+.lang-wrap{position:relative;}
+.lang-sel{border:1.5px solid var(--bo);border-radius:100px;padding:4px 8px;font-family:'Nunito',sans-serif;font-weight:700;font-size:.69rem;color:var(--tx);background:var(--sur);outline:none;cursor:pointer;appearance:auto;}
+.ppill{padding:4px 10px;border-radius:100px;font-weight:900;font-size:.69rem;cursor:pointer;border:none;font-family:'Nunito',sans-serif;}
+.pill-fr{background:var(--pl);color:var(--p);}
+.pill-pr{background:linear-gradient(135deg,#f59e0b,#ef4444);color:#fff;}
+.av{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--p),var(--pk));display:grid;place-items:center;color:#fff;font-weight:900;font-size:.73rem;flex-shrink:0;}
+
+/* PAGES */
+.pg{display:none;padding:14px 16px 66px;}
+.pg.on{display:block;}
+
+/* HERO */
+.hero{border-radius:var(--rad);padding:20px 22px;color:#fff;margin-bottom:15px;animation:up .4s ease;overflow:hidden;}
+.hero-fr{background:linear-gradient(135deg,#3730a3,#6d28d9);}
+.hero-pr{background:linear-gradient(135deg,#78350f,#d97706);}
+.htag{display:inline-block;background:rgba(255,255,255,.14);border-radius:100px;padding:2px 10px;font-size:.61rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:7px;}
+.hero h1{font-family:'Baloo 2',cursive;font-size:clamp(1.05rem,4vw,1.6rem);font-weight:900;margin-bottom:4px;}
+.hero p{opacity:.8;font-size:.78rem;line-height:1.5;}
+.hbtns{margin-top:11px;display:flex;gap:7px;flex-wrap:wrap;}
+.hb{padding:6px 13px;border-radius:100px;font-weight:800;font-size:.73rem;cursor:pointer;border:none;font-family:'Nunito',sans-serif;}
+.hb-w{background:#fff;color:var(--p);}
+.hb-o{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.32);}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px;}
+.stat{background:var(--sur);border-radius:var(--rad);padding:11px;text-align:center;box-shadow:var(--sh);}
+.stat .em{font-size:1.3rem;display:block;margin-bottom:2px;}
+.stat .num{font-family:'Baloo 2',cursive;font-size:1.2rem;font-weight:900;color:var(--p);}
+.stat .lbl{font-size:.6rem;color:var(--mu);font-weight:700;}
+
+/* SUBJECTS */
+.sec-hd{font-family:'Baloo 2',cursive;font-size:.9rem;font-weight:900;margin-bottom:9px;}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px;margin-bottom:15px;}
+.sc{background:var(--sur);border-radius:12px;padding:11px 8px;text-align:center;cursor:pointer;box-shadow:var(--sh);border-top:3px solid transparent;transition:transform .18s;}
+.sc:active{transform:scale(.96);}
+.sc .se{font-size:1.45rem;display:block;margin-bottom:4px;}
+.sc .sn{font-weight:800;font-size:.7rem;line-height:1.2;}
+.sc .sg{font-size:.57rem;color:var(--mu);margin-top:2px;}
+.sc .sb2{margin-top:5px;display:inline-block;padding:2px 7px;border-radius:100px;font-size:.58rem;font-weight:800;color:#fff;}
+
+/* QUICK LAUNCH */
+.qgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;}
+.ql{border-radius:12px;padding:12px;color:#fff;cursor:pointer;display:flex;align-items:center;gap:8px;position:relative;overflow:hidden;transition:opacity .18s;}
+.ql:active{opacity:.82;}
+.ql .qe{font-size:1.4rem;flex-shrink:0;}
+.ql .qt{font-weight:800;font-size:.77rem;}
+.ql .qs{font-size:.63rem;opacity:.8;}
+.ql-lock{position:absolute;top:6px;right:7px;background:rgba(255,255,255,.18);padding:1px 5px;border-radius:100px;font-size:.5rem;font-weight:900;}
+
+/* PANEL */
+.panel{background:var(--sur);border-radius:var(--rad);padding:14px;box-shadow:var(--sh);}
+.lbl{display:block;font-weight:800;font-size:.71rem;margin-bottom:2px;color:var(--tx);}
+.fg{margin-bottom:8px;}
+.inp,.sel,.txta{width:100%;border:2px solid var(--bo);border-radius:9px;padding:7px 10px;font-family:'Nunito',sans-serif;font-weight:600;font-size:.8rem;outline:none;transition:border-color .18s;background:var(--sur);color:var(--tx);}
+.inp:focus,.sel:focus,.txta:focus{border-color:var(--p);}
+.txta{resize:vertical;min-height:52px;}
+.btnp{width:100%;padding:10px;background:linear-gradient(135deg,var(--p),#a855f7);color:#fff;border:none;border-radius:9px;font-family:'Nunito',sans-serif;font-weight:800;font-size:.84rem;cursor:pointer;}
+.btnp:disabled{opacity:.55;cursor:not-allowed;}
+.btns{padding:6px 10px;border-radius:8px;border:2px solid var(--bo);background:var(--sur);font-family:'Nunito',sans-serif;font-weight:800;font-size:.65rem;cursor:pointer;color:var(--tx);}
+.btns:active{border-color:var(--p);color:var(--p);}
+
+/* CHAT */
+.cwrap{background:var(--sur);border-radius:var(--rad);box-shadow:var(--sh);display:flex;flex-direction:column;height:calc(100vh - 102px);overflow:hidden;}
+.chead{padding:10px 13px;border-bottom:1px solid var(--bo);display:flex;align-items:center;gap:8px;}
+.cav{width:29px;height:29px;border-radius:50%;background:linear-gradient(135deg,var(--p),var(--cy));display:grid;place-items:center;font-size:.92rem;flex-shrink:0;}
+.chead h3{font-weight:800;font-size:.82rem;}
+.chead p{font-size:.62rem;color:var(--mu);}
+.lbadge{margin-left:auto;padding:3px 8px;border-radius:100px;font-size:.61rem;font-weight:800;white-space:nowrap;flex-shrink:0;}
+.lbfr{background:#fef3c7;color:#92400e;}
+.lbpr{background:#d1fae5;color:#065f46;}
+.qacts{padding:6px 11px;display:flex;gap:5px;flex-wrap:wrap;border-bottom:1px solid var(--bo);}
+.qab{padding:3px 8px;border-radius:100px;border:1.5px solid var(--bo);background:var(--sur);font-family:'Nunito',sans-serif;font-weight:700;font-size:.63rem;cursor:pointer;color:var(--tx);}
+.qab:active{background:var(--p);color:#fff;border-color:var(--p);}
+.msgs{flex:1;overflow-y:auto;padding:11px;display:flex;flex-direction:column;gap:8px;}
+.msg{display:flex;gap:6px;animation:up .25s ease;}
+.msg.me{align-self:flex-end;flex-direction:row-reverse;max-width:88%;}
+.msg.ai{max-width:94%;}
+.mav{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;flex-shrink:0;margin-top:2px;}
+.msg.ai .mav{background:linear-gradient(135deg,var(--p),var(--cy));}
+.msg.me .mav{background:linear-gradient(135deg,var(--pk),#f59e0b);}
+.bub{padding:9px 12px;border-radius:12px;font-size:.8rem;line-height:1.7;word-break:break-word;}
+.msg.ai .bub{background:var(--bg);border-radius:3px 12px 12px 12px;}
+.msg.me .bub{background:var(--p);color:#fff;border-radius:12px 3px 12px 12px;}
+/* Markdown rendered content */
+.bub h2{font-family:'Baloo 2',cursive;color:var(--p);margin:8px 0 3px;font-size:.9rem;}
+.bub h3{font-family:'Baloo 2',cursive;color:var(--pd);margin:6px 0 2px;font-size:.84rem;}
+.bub ul,.bub ol{padding-left:15px;margin:4px 0;}
+.bub li{margin:3px 0;line-height:1.55;}
+.bub strong{color:var(--pd);font-weight:800;}
+.bub em{font-style:italic;}
+.bub code{background:rgba(0,0,0,.07);padding:1px 5px;border-radius:3px;font-size:.77em;font-family:monospace;}
+.bub p{margin:3px 0;}
+.bub hr{border:none;border-top:1px solid var(--bo);margin:8px 0;}
+.msg.me .bub strong{color:#fff;}
+.msg.me .bub h2,.msg.me .bub h3{color:rgba(255,255,255,.9);}
+.typing{display:flex;gap:4px;align-items:center;padding:10px 13px;background:var(--bg);border-radius:3px 12px 12px 12px;width:fit-content;}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--mu);animation:bop 1s infinite;}
+.dot:nth-child(2){animation-delay:.15s;}
+.dot:nth-child(3){animation-delay:.3s;}
+@keyframes bop{0%,60%,100%{transform:translateY(0);}30%{transform:translateY(-6px);}}
+.chips{padding:6px 11px;display:flex;gap:4px;flex-wrap:wrap;border-top:1px solid var(--bo);}
+.chip{padding:3px 9px;border-radius:100px;background:var(--pl);color:var(--p);font-weight:700;font-size:.63rem;cursor:pointer;border:none;font-family:'Nunito',sans-serif;}
+.chip:active{background:var(--p);color:#fff;}
+.irow{padding:7px 11px;border-top:1px solid var(--bo);display:flex;gap:6px;align-items:flex-end;}
+.ci{flex:1;border:2px solid var(--bo);border-radius:9px;padding:7px 10px;font-family:'Nunito',sans-serif;font-weight:600;font-size:.8rem;resize:none;outline:none;max-height:84px;min-height:36px;line-height:1.4;}
+.ci:focus{border-color:var(--p);}
+.sbtn{width:35px;height:35px;border-radius:9px;background:var(--p);border:none;cursor:pointer;display:grid;place-items:center;font-size:.88rem;color:#fff;flex-shrink:0;}
+.sbtn:disabled{opacity:.5;}
+
+/* NOTES */
+.ngrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.nout{font-size:.79rem;line-height:1.65;min-height:148px;overflow-y:auto;max-height:360px;}
+.nout h2{font-family:'Baloo 2',cursive;color:var(--p);margin:8px 0 3px;font-size:.9rem;}
+.nout h3{font-family:'Baloo 2',cursive;color:var(--pd);margin:6px 0 2px;font-size:.84rem;}
+.nout ul,.nout ol{padding-left:14px;margin:3px 0;}
+.nout li{margin:2px 0;line-height:1.55;}
+.nout p{margin:3px 0;}
+.nout strong{color:var(--pd);font-weight:800;}
+.nemp{display:flex;flex-direction:column;align-items:center;gap:6px;padding:22px;color:var(--mu);text-align:center;}
+.nacts{display:flex;gap:5px;margin-top:9px;padding-top:9px;border-top:1px solid var(--bo);flex-wrap:wrap;}
+
+/* QUIZ */
+.qwrap{max-width:560px;margin:0 auto;}
+.qcard{background:var(--sur);border-radius:var(--rad);padding:16px;box-shadow:var(--sh);margin-bottom:11px;animation:up .35s ease;}
+.qprog{height:4px;background:var(--bo);border-radius:100px;margin-bottom:10px;overflow:hidden;}
+.qpf{height:100%;background:linear-gradient(90deg,var(--p),var(--cy));border-radius:100px;transition:width .4s;}
+.qnum{font-size:.64rem;color:var(--mu);font-weight:700;margin-bottom:4px;}
+.qtxt{font-size:.88rem;font-weight:800;line-height:1.5;margin-bottom:11px;}
+.qopts{display:flex;flex-direction:column;gap:6px;}
+.qopt{padding:9px 11px;border-radius:9px;border:2px solid var(--bo);background:var(--bg);font-weight:700;font-size:.78rem;cursor:pointer;text-align:left;display:flex;align-items:center;gap:7px;font-family:'Nunito',sans-serif;transition:border-color .18s;width:100%;}
+.qopt:active:not([disabled]){border-color:var(--p);background:var(--pl);}
+.qopt.ok{border-color:var(--g)!important;background:#d1fae5!important;color:#065f46!important;}
+.qopt.ng{border-color:var(--r)!important;background:#fee2e2!important;color:#991b1b!important;}
+.qopt[disabled]{cursor:default;}
+.ol{width:20px;height:20px;border-radius:50%;background:var(--bo);display:grid;place-items:center;font-weight:900;font-size:.66rem;flex-shrink:0;}
+.qfb{display:none;margin-top:8px;padding:8px 11px;border-radius:8px;font-weight:700;font-size:.77rem;line-height:1.4;}
+
+/* FLASHCARDS */
+.fcard{perspective:750px;cursor:pointer;margin-bottom:12px;}
+.finner{position:relative;width:100%;min-height:170px;transform-style:preserve-3d;transition:transform .52s;}
+.fcard.flip .finner{transform:rotateY(180deg);}
+.cface{position:absolute;width:100%;min-height:170px;backface-visibility:hidden;border-radius:var(--rad);padding:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:var(--sh);}
+.cfr{background:linear-gradient(135deg,#4c1d95,#a855f7);color:#fff;}
+.cbk{background:var(--sur);transform:rotateY(180deg);border:2px solid var(--pl);}
+.cfr h3{font-family:'Baloo 2',cursive;font-size:.98rem;margin-bottom:5px;}
+.cfr p{opacity:.68;font-size:.78rem;}
+.cbk h3{font-family:'Baloo 2',cursive;font-size:.85rem;color:var(--p);margin-bottom:6px;}
+.cbk p{font-size:.81rem;line-height:1.55;}
+.fnav{display:flex;gap:7px;justify-content:center;}
+.fnb{padding:7px 15px;border-radius:100px;border:2px solid var(--bo);background:var(--sur);font-family:'Nunito',sans-serif;font-weight:800;font-size:.77rem;cursor:pointer;}
+.fnb.yes{border-color:var(--g);color:var(--g);}
+.fnb.yes:active{background:var(--g);color:#fff;}
+.fnb.no{border-color:var(--r);color:var(--r);}
+.fnb.no:active{background:var(--r);color:#fff;}
+
+/* PROGRESS */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;}
+.pcard{background:var(--sur);border-radius:var(--rad);padding:14px;box-shadow:var(--sh);}
+.pcard h3{font-family:'Baloo 2',cursive;font-size:.87rem;font-weight:800;margin-bottom:9px;}
+.pi{margin-bottom:7px;}
+.pirow{display:flex;justify-content:space-between;margin-bottom:2px;}
+.pin{font-weight:700;font-size:.73rem;}
+.pip{font-weight:800;font-size:.7rem;color:var(--p);}
+.pibar{height:4px;background:var(--bo);border-radius:100px;overflow:hidden;}
+.pifill{height:100%;border-radius:100px;animation:grow 1.1s ease forwards;}
+@keyframes grow{from{width:0;}to{}}
+
+/* MOBILE NAV */
+#mobnav{display:none;position:fixed;bottom:0;left:0;right:0;background:var(--sur);padding:7px 0 max(12px,env(safe-area-inset-bottom));box-shadow:0 -2px 14px rgba(0,0,0,.07);z-index:200;justify-content:space-around;}
+.mn{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.53rem;font-weight:700;color:var(--mu);cursor:pointer;padding:2px 8px;}
+.mn.on{color:var(--p);}
+.mn .mi{font-size:1.08rem;}
+
+@keyframes up{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+
+@media(max-width:700px){
+  #sb{transform:translateX(-100%);}
+  #sb.on{transform:translateX(0);}
+  #main{margin-left:0;}
+  .hbtn{display:block;}
+  .ngrid{grid-template-columns:1fr;}
+  .cwrap{height:calc(100vh - 102px);}
+  .qacts{display:none;}
+  .pg{padding:10px 10px 62px;}
+  #mobnav{display:flex;}
+  .stats{grid-template-columns:repeat(2,1fr);}
+}
+@media(max-width:400px){
+  .sgrid{grid-template-columns:repeat(2,1fr);}
+  .prow{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- SETUP -->
+<div id="setup">
+  <div class="sbox">
+    <div class="logo">📚</div>
+    <h2>EduLearn Setup</h2>
+    <p class="sub">AI Tutor ke liye <strong>Free Gemini API Key</strong> chahiye. Sirf ek baar!</p>
+    <div class="steps-box">
+      <h3>🔑 Free Key kaise milegi? (2 min)</h3>
+      <div class="step"><div class="sn">1</div><div>Chrome mein kholo: <strong>aistudio.google.com</strong></div></div>
+      <div class="step"><div class="sn">2</div><div>Google account se <strong>Sign In</strong> karo</div></div>
+      <div class="step"><div class="sn">3</div><div><strong>"Get API Key"</strong> button dabao</div></div>
+      <div class="step"><div class="sn">4</div><div><strong>"Create API Key"</strong> → Copy karo</div></div>
+      <div class="step"><div class="sn">5</div><div>Neeche box mein paste karo ✅</div></div>
+    </div>
+    <input class="s-inp" id="keyInp" type="password" placeholder="API Key yahan paste karo (AIza...)"/>
+    <button class="s-btn" id="saveKeyBtn" onclick="saveKey()">🚀 App Shuru Karo!</button>
+    <span class="s-skip" onclick="skipKey()">Abhi baad mein karunga</span>
+  </div>
+</div>
+
+<!-- UPGRADE MODAL -->
+<div id="modal">
+  <div class="mbox">
+    <button class="mx" onclick="closeMod()">✕</button>
+    <h2>🚀 Upgrade to PRO</h2>
+    <p class="msub">Unlimited AI · Sabhi Features</p>
+    <div class="prow">
+      <div class="pc" id="pcM" onclick="selPlan('m')">
+        <div class="price">₹79<sub>/mo</sub></div>
+        <div class="pdesc">Monthly</div>
+      </div>
+      <div class="pc sel" id="pcY" onclick="selPlan('y')">
+        <span class="best">BEST VALUE</span>
+        <div class="price">₹499<sub>/yr</sub></div>
+        <div class="pdesc">₹42/month!</div>
+      </div>
+    </div>
+    <div class="flist">
+      <div class="fi">🤖 Unlimited AI (koi limit nahi)</div>
+      <div class="fi">📝 6 Notes types + PDF Print</div>
+      <div class="fi">🧩 Quiz — 40 questions tak</div>
+      <div class="fi">🃏 AI Flashcards</div>
+      <div class="fi">📅 AI Study Schedule</div>
+      <div class="fi">📐 Formula Bank</div>
+    </div>
+    <button class="paybtn" onclick="doPro()">⭐ PRO Activate Karo</button>
+    <p class="pnote">Cancel anytime · Instant access</p>
+    <div class="carea">
+      <label>PRO Code hai? Daalo:</label>
+      <div class="crow">
+        <input class="cinp2" id="codeInp" placeholder="Code..."/>
+        <button class="cgo" onclick="doCode()">Unlock</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="ovr" onclick="closeSB()"></div>
+<div id="toast"></div>
+
+<!-- SIDEBAR -->
+<div id="sb">
+  <div class="sb-logo">
+    <span class="sb-ico">📚</span>
+    <span class="sb-name">EduLearn</span>
+    <span class="sb-badge badge-fr" id="sbBadge">FREE</span>
+  </div>
+  <nav class="sb-nav">
+    <div class="sb-sec">Padhai</div>
+    <button class="sb-item on" onclick="goPg('dash',this)">🏠 Dashboard</button>
+    <button class="sb-item" onclick="goPg('ai',this)">🤖 AI Tutor</button>
+    <button class="sb-item" onclick="goPg('notes',this)">📝 Notes</button>
+    <button class="sb-item" onclick="goPg('quiz',this)">🧩 Quiz</button>
+    <div class="sb-sec">PRO Only</div>
+    <button class="sb-item" onclick="gateCheck('flash',this)">🃏 Flashcards<span class="sb-lock" id="lk1">PRO</span></button>
+    <button class="sb-item" onclick="gateCheck('sched',this)">📅 AI Schedule<span class="sb-lock" id="lk2">PRO</span></button>
+    <button class="sb-item" onclick="gateCheck('formula',this)">📐 Formula Bank<span class="sb-lock" id="lk3">PRO</span></button>
+    <div class="sb-sec">Account</div>
+    <button class="sb-item" onclick="goPg('prog',this)">📊 Progress</button>
+    <button class="sb-item" onclick="openSettings()">⚙️ API Settings</button>
+  </nav>
+  <div class="sb-up" id="sbUp">
+    <h4>⭐ Go PRO!</h4>
+    <p>Unlimited AI · Sab features</p>
+    <button class="sb-ubtn" onclick="openMod()">Upgrade ₹79/mo →</button>
+  </div>
+  <div class="sb-bot">
+    <label>Tumhari Class</label>
+    <select class="gsel" id="gradeSel" onchange="changeGrade()">
+      <option value="1">Class 1</option><option value="2">Class 2</option>
+      <option value="3">Class 3</option><option value="4">Class 4</option>
+      <option value="5">Class 5</option><option value="6">Class 6</option>
+      <option value="7">Class 7</option><option value="8">Class 8</option>
+      <option value="9">Class 9</option><option value="10" selected>Class 10</option>
+      <option value="11s">Class 11 – Science</option>
+      <option value="11c">Class 11 – Commerce</option>
+      <option value="11a">Class 11 – Arts</option>
+      <option value="12s">Class 12 – Science</option>
+      <option value="12c">Class 12 – Commerce</option>
+      <option value="12a">Class 12 – Arts</option>
+      <option value="neet">NEET</option>
+      <option value="jee">JEE Mains</option>
+      <option value="jeeadv">JEE Advanced</option>
+    </select>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div id="main">
+  <div class="topbar">
+    <div style="display:flex;align-items:center;gap:8px;">
+      <button class="hbtn" onclick="openSB()">☰</button>
+      <span class="pg-title" id="pgTitle">Dashboard</span>
+    </div>
+    <div class="top-right">
+      <select class="lang-sel" id="langSel" onchange="changeLang(this.value)">
+        <option value="hi" selected>🇮🇳 Hindi</option>
+        <option value="en">🌐 English</option>
+        <option value="mr">🔶 Marathi</option>
+        <option value="bn">🇧🇩 Bengali</option>
+        <option value="ta">☀️ Tamil</option>
+        <option value="te">🌿 Telugu</option>
+        <option value="gu">💠 Gujarati</option>
+        <option value="kn">🏔️ Kannada</option>
+        <option value="ml">🌴 Malayalam</option>
+        <option value="pa">🌾 Punjabi</option>
+        <option value="ur">☪️ Urdu</option>
+        <option value="or">🌊 Odia</option>
+      </select>
+      <button class="ppill pill-fr" id="topPill" onclick="openMod()">FREE Plan</button>
+      <div class="av">S</div>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div class="pg on" id="pg-dash">
+    <div class="hero hero-fr" id="mainHero">
+      <div class="htag" id="heroTag">📚 Smart Learning Platform</div>
+      <h1 id="heroTitle">EduLearn mein swagat hai! 👋</h1>
+      <p id="heroSub">Class 1 se JEE Advanced · Sabhi Subjects · AI Powered!</p>
+      <div class="hbtns">
+        <button class="hb hb-w" onclick="goPg('ai')">🤖 AI se Poocho</button>
+        <button class="hb hb-o" onclick="goPg('quiz')">🧩 Quiz Lo</button>
+        <button class="hb hb-o" onclick="openMod()" id="heroPro">⭐ PRO</button>
+      </div>
+    </div>
+    <div class="stats" id="statsBox"></div>
+    <div class="sec-hd">📚 Subjects — <span id="gradeLbl">Class 10</span></div>
+    <div class="sgrid" id="subjGrid"></div>
+    <div class="sec-hd" style="margin-top:4px;">⚡ Quick Launch</div>
+    <div class="qgrid" id="qlGrid"></div>
+  </div>
+
+  <!-- AI TUTOR -->
+  <div class="pg" id="pg-ai" style="padding:10px 12px;">
+    <div class="cwrap">
+      <div class="chead">
+        <div class="cav">🤖</div>
+        <div><h3>EduLearn AI Tutor</h3><p id="aiSubLbl">Koi bhi sawaal poocho!</p></div>
+        <div class="lbadge lbfr" id="limBadge">25 bache</div>
+      </div>
+      <div class="qacts">
+        <button class="qab" onclick="quickAsk('simple')">💡 Aasaan karo</button>
+        <button class="qab" onclick="quickAsk('steps')">🔢 Steps dikhao</button>
+        <button class="qab" onclick="quickAsk('example')">📌 Example do</button>
+        <button class="qab" onclick="quickAsk('trick')">🧠 Trick batao</button>
+        <button class="qab" onclick="quickAsk('exam')">✅ Exam Tips</button>
+      </div>
+      <div class="msgs" id="msgBox"></div>
+      <div class="chips">
+        <button class="chip" onclick="doChip(this)">Newton ke 3 Niyam</button>
+        <button class="chip" onclick="doChip(this)">Mughal Samrajya</button>
+        <button class="chip" onclick="doChip(this)">Prakash-Sansleshan</button>
+        <button class="chip" onclick="doChip(this)">Quadratic Formula</button>
+        <button class="chip" onclick="doChip(this)">Loktantra kya hai</button>
+        <button class="chip" onclick="doChip(this)">Bharat ki Nadiyaan</button>
+      </div>
+      <div class="irow">
+        <textarea class="ci" id="chatInp" placeholder="Apna sawaal yahan likhо..." rows="1"
+          onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();doSend();}"></textarea>
+        <button class="sbtn" id="sendBtn" onclick="doSend()">➤</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- NOTES -->
+  <div class="pg" id="pg-notes">
+    <div class="ngrid">
+      <div class="panel">
+        <div class="sec-hd" style="margin-bottom:11px;">📝 Notes Generator</div>
+        <div class="fg"><label class="lbl">Topic / Chapter *</label>
+          <input class="inp" id="nTopic" placeholder="e.g. Photosynthesis, Mughal Empire, Trigonometry"/></div>
+        <div class="fg"><label class="lbl">Subject</label><select class="sel" id="nSubj"></select></div>
+        <div class="fg"><label class="lbl">Notes Type</label>
+          <select class="sel" id="nType">
+            <option value="detailed">📖 Detailed Notes</option>
+            <option value="summary">📋 Quick Summary</option>
+            <option value="keypoints">🔹 Key Points</option>
+            <option value="exam">✅ Exam Ready</option>
+            <option value="formula">📐 Formulas ⭐PRO</option>
+            <option value="mcq">🧩 Notes+MCQs ⭐PRO</option>
+          </select></div>
+        <div class="fg"><label class="lbl">Extra Instructions (optional)</label>
+          <textarea class="txta" id="nExtra" placeholder="e.g. Memory tricks add karo, simple bhasha mein..."></textarea></div>
+        <button class="btnp" id="nBtn" onclick="doNotes()">✨ Notes Banao</button>
+      </div>
+      <div class="panel" style="display:flex;flex-direction:column;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:9px;">
+          <div class="sec-hd" style="margin:0;">📄 Preview</div>
+          <span id="nBadge" style="font-size:.6rem;font-weight:800;background:var(--pl);color:var(--p);padding:2px 7px;border-radius:100px;"></span>
+        </div>
+        <div class="nout" id="nOut">
+          <div class="nemp"><div style="font-size:2.2rem;">📄</div><strong>Notes yahan aayenge</strong><small style="font-size:.72rem;color:var(--mu);">Topic likhо → Generate karo!</small></div>
+        </div>
+        <div class="nacts" id="nActs" style="display:none;">
+          <button class="btns" onclick="printNotes()">🖨️ Print</button>
+          <button class="btns" onclick="copyNotes()">📋 Copy</button>
+          <button class="btns" onclick="notes2ai()">🤖 AI</button>
+          <button class="btns" onclick="notes2quiz()">🧩 Quiz</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="pg" id="pg-quiz">
+    <div class="qwrap">
+      <div class="panel" id="quizSetup" style="margin-bottom:11px;">
+        <div class="sec-hd" style="margin-bottom:11px;">🧩 Smart Quiz</div>
+        <div class="fg"><label class="lbl">Topic *</label>
+          <input class="inp" id="qTopic" placeholder="e.g. Mughal Empire, Trigonometry, Cell Division"/></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <div class="fg"><label class="lbl">Subject</label><select class="sel" id="qSubj"></select></div>
+          <div class="fg"><label class="lbl">Questions</label>
+            <select class="sel" id="qCount">
+              <option value="5">5</option>
+              <option value="10">10</option>
+              <option value="15" selected>15</option>
+              <option value="20">20</option>
+              <option value="25">25 ⭐PRO</option>
+              <option value="30">30 ⭐PRO</option>
+              <option value="40">40 ⭐PRO</option>
+            </select></div>
+        </div>
+        <div class="fg"><label class="lbl">Difficulty</label>
+          <select class="sel" id="qDiff">
+            <option value="easy">🟢 Easy</option>
+            <option value="medium" selected>🟡 Medium</option>
+            <option value="hard">🔴 Hard</option>
+            <option value="neet_jee">🎯 NEET/JEE Style ⭐PRO</option>
+          </select></div>
+        <button class="btnp" id="qBtn" onclick="doQuiz()">🧩 Quiz Shuru Karo</button>
+      </div>
+      <div id="qArea"></div>
+      <div id="qResult"></div>
+    </div>
+  </div>
+
+  <!-- FLASHCARDS -->
+  <div class="pg" id="pg-flash">
+    <div style="max-width:540px;margin:0 auto;">
+      <div class="panel" style="margin-bottom:12px;">
+        <div class="sec-hd" style="margin-bottom:10px;">🃏 AI Flashcards <span style="background:linear-gradient(135deg,#f59e0b,#ef4444);color:#fff;font-size:.61rem;padding:2px 6px;border-radius:100px;font-weight:900;font-family:'Nunito',sans-serif;">PRO</span></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <div class="fg"><label class="lbl">Topic *</label>
+            <input class="inp" id="fTopic" placeholder="e.g. Periodic Table, History"/></div>
+          <div class="fg"><label class="lbl">Cards</label>
+            <select class="sel" id="fCount"><option>5</option><option selected>8</option><option>12</option><option>15</option></select></div>
+        </div>
+        <button class="btnp" id="fBtn" onclick="doFlash()">🃏 Flashcards Banao</button>
+      </div>
+      <div id="fArea"></div>
+    </div>
+  </div>
+
+  <!-- SCHEDULE -->
+  <div class="pg" id="pg-sched">
+    <div class="sec-hd" style="margin-bottom:12px;">📅 AI Study Schedule <span style="background:linear-gradient(135deg,#f59e0b,#ef4444);color:#fff;font-size:.61rem;padding:2px 6px;border-radius:100px;font-weight:900;font-family:'Nunito',sans-serif;">PRO</span></div>
+    <div class="panel">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <div class="fg"><label class="lbl">Ghante/din</label>
+          <select class="sel" id="sHrs"><option>2</option><option selected>4</option><option>6</option><option>8</option></select></div>
+        <div class="fg"><label class="lbl">Goal</label>
+          <input class="inp" id="sGoal" placeholder="e.g. Board 90%, NEET 2026"/></div>
+      </div>
+      <div class="fg"><label class="lbl">Weak Subjects</label>
+        <input class="inp" id="sWeak" placeholder="e.g. Maths, Chemistry"/></div>
+      <div class="fg"><label class="lbl">Notes (optional)</label>
+        <textarea class="txta" id="sExtra" placeholder="e.g. School 8-2pm, sports bhi khelna..."></textarea></div>
+      <button class="btnp" id="sBtn" onclick="doSched()">📅 Schedule Banao</button>
+      <div id="sOut" style="margin-top:12px;font-size:.79rem;line-height:1.7;"></div>
+      <div id="sPrint" style="display:none;margin-top:8px;">
+        <button class="btns" style="width:100%;padding:8px;" onclick="printSched()">🖨️ Print Schedule</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FORMULA BANK -->
+  <div class="pg" id="pg-formula">
+    <div class="sec-hd" style="margin-bottom:12px;">📐 Formula Bank <span style="background:linear-gradient(135deg,#f59e0b,#ef4444);color:#fff;font-size:.61rem;padding:2px 6px;border-radius:100px;font-weight:900;font-family:'Nunito',sans-serif;">PRO</span></div>
+    <div class="panel" style="margin-bottom:11px;">
+      <div style="display:flex;gap:8px;align-items:flex-end;">
+        <div class="fg" style="flex:1;margin:0;"><label class="lbl">Subject / Topic</label>
+          <input class="inp" id="fmTopic" placeholder="e.g. Trigonometry, Optics, Thermodynamics"/></div>
+        <button class="btnp" style="width:auto;padding:8px 14px;" id="fmBtn" onclick="doFormula()">📐 Get</button>
+      </div>
+    </div>
+    <div class="panel"><div id="fmOut" style="font-size:.79rem;line-height:1.68;min-height:80px;"><p style="color:var(--mu);text-align:center;padding:18px 0;">📐 Topic daalo — sabhi formulas milenge!</p></div></div>
+  </div>
+
+  <!-- PROGRESS -->
+  <div class="pg" id="pg-prog">
+    <div class="sec-hd" style="margin-bottom:12px;">📊 My Progress</div>
+    <div class="pgrid" id="progGrid"></div>
+  </div>
+</div>
+
+<!-- MOBILE NAV -->
+<div id="mobnav">
+  <div class="mn on" onclick="goPg('dash',this)"><span class="mi">🏠</span>Home</div>
+  <div class="mn" onclick="goPg('ai',this)"><span class="mi">🤖</span>AI</div>
+  <div class="mn" onclick="goPg('quiz',this)"><span class="mi">🧩</span>Quiz</div>
+  <div class="mn" onclick="goPg('notes',this)"><span class="mi">📝</span>Notes</div>
+  <div class="mn" onclick="goPg('prog',this)"><span class="mi">📊</span>Stats</div>
+</div>
+
+<script>
+/* ══════════════════════════════════
+   SUBJECTS
+══════════════════════════════════ */
+var SUBJ_DATA = {
+  "1":  [{n:"English",e:"🔤",c:"#2563eb"},{n:"Hindi",e:"📖",c:"#dc2626"},{n:"Maths",e:"🔢",c:"#059669"},{n:"EVS",e:"🌿",c:"#16a34a"},{n:"Drawing",e:"🎨",c:"#d97706"},{n:"GK",e:"🌍",c:"#7c3aed"}],
+  "2":  [{n:"English",e:"🔤",c:"#2563eb"},{n:"Hindi",e:"📖",c:"#dc2626"},{n:"Maths",e:"🔢",c:"#059669"},{n:"EVS",e:"🌿",c:"#16a34a"},{n:"Drawing",e:"🎨",c:"#d97706"},{n:"GK",e:"🌍",c:"#7c3aed"}],
+  "3":  [{n:"English",e:"🔤",c:"#2563eb"},{n:"Hindi",e:"📖",c:"#dc2626"},{n:"Maths",e:"🔢",c:"#059669"},{n:"EVS",e:"🌿",c:"#16a34a"},{n:"Computer",e:"💻",c:"#0891b2"},{n:"GK",e:"🌍",c:"#7c3aed"}],
+  "4":  [{n:"English",e:"🔤",c:"#2563eb"},{n:"Hindi",e:"📖",c:"#dc2626"},{n:"Maths",e:"🔢",c:"#059669"},{n:"EVS",e:"🌿",c:"#16a34a"},{n:"Computer",e:"💻",c:"#0891b2"},{n:"GK",e:"🌍",c:"#7c3aed"}],
+  "5":  [{n:"English",e:"🔤",c:"#2563eb"},{n:"Hindi",e:"📖",c:"#dc2626"},{n:"Maths",e:"🔢",c:"#059669"},{n:"EVS",e:"🌿",c:"#16a34a"},{n:"Computer",e:"💻",c:"#0891b2"},{n:"GK",e:"🌍",c:"#7c3aed"}],
+  "6":  [{n:"English",e:"🔤",c:"#2563eb"},{n:"Hindi",e:"📖",c:"#dc2626"},{n:"Maths",e:"🔢",c:"#059669"},{n:"Science",e:"🔬",c:"#7c3aed"},{n:"History",e:"🏛️",c:"#b45309"},{n:"Geography",e:"🗺️",c:"#0891b2"},{n:"Civics",e:"⚖️",c:"#be185d"},{n:"Sanskrit",e:"🕉️",c:"#d97706"}],
+  "7":  [{n:"English",e:"🔤",c:"#2563eb"},{n:"Hindi",e:"📖",c:"#dc2626"},{n:"Maths",e:"🔢",c:"#059669"},{n:"Science",e:"🔬",c:"#7c3aed"},{n:"History",e:"🏛️",c:"#b45309"},{n:"Geography",e:"🗺️",c:"#0891b2"},{n:"Civics",e:"⚖️",c:"#be185d"},{n:"Sanskrit",e:"🕉️",c:"#d97706"}],
+  "8":  [{n:"English",e:"🔤",c:"#2563eb"},{n:"Hindi",e:"📖",c:"#dc2626"},{n:"Maths",e:"🔢",c:"#059669"},{n:"Science",e:"🔬",c:"#7c3aed"},{n:"History",e:"🏛️",c:"#b45309"},{n:"Geography",e:"🗺️",c:"#0891b2"},{n:"Civics",e:"⚖️",c:"#be185d"},{n:"Economics",e:"💰",c:"#16a34a"}],
+  "9":  [{n:"English",e:"🔤",c:"#2563eb"},{n:"Hindi",e:"📖",c:"#dc2626"},{n:"Maths",e:"🔢",c:"#059669"},{n:"Physics",e:"⚡",c:"#7c3aed"},{n:"Chemistry",e:"🧪",c:"#059669"},{n:"Biology",e:"🧬",c:"#ec4899"},{n:"History",e:"🏛️",c:"#b45309"},{n:"Geography",e:"🗺️",c:"#0891b2"},{n:"Civics",e:"⚖️",c:"#be185d"},{n:"Economics",e:"💰",c:"#16a34a"}],
+  "10": [{n:"English",e:"🔤",c:"#2563eb"},{n:"Hindi",e:"📖",c:"#dc2626"},{n:"Maths",e:"🔢",c:"#059669"},{n:"Physics",e:"⚡",c:"#7c3aed"},{n:"Chemistry",e:"🧪",c:"#059669"},{n:"Biology",e:"🧬",c:"#ec4899"},{n:"History",e:"🏛️",c:"#b45309"},{n:"Geography",e:"🗺️",c:"#0891b2"},{n:"Civics",e:"⚖️",c:"#be185d"},{n:"Economics",e:"💰",c:"#16a34a"}],
+  "11s":[{n:"Physics",e:"⚡",c:"#2563eb"},{n:"Chemistry",e:"🧪",c:"#059669"},{n:"Maths",e:"🔢",c:"#d97706"},{n:"Biology",e:"🧬",c:"#ec4899"},{n:"English",e:"🔤",c:"#475569"},{n:"Computer Sc.",e:"💻",c:"#0891b2"}],
+  "11c":[{n:"Accountancy",e:"🧾",c:"#2563eb"},{n:"Business Studies",e:"💼",c:"#7c3aed"},{n:"Economics",e:"💰",c:"#059669"},{n:"English",e:"🔤",c:"#475569"},{n:"Maths",e:"🔢",c:"#d97706"},{n:"Informatics",e:"💻",c:"#0891b2"}],
+  "11a":[{n:"History",e:"🏛️",c:"#b45309"},{n:"Political Sc.",e:"⚖️",c:"#be185d"},{n:"Geography",e:"🗺️",c:"#0891b2"},{n:"Economics",e:"💰",c:"#059669"},{n:"English",e:"🔤",c:"#475569"},{n:"Sociology",e:"👥",c:"#7c3aed"},{n:"Psychology",e:"🧠",c:"#ec4899"},{n:"Hindi",e:"📖",c:"#dc2626"}],
+  "12s":[{n:"Physics",e:"⚡",c:"#2563eb"},{n:"Chemistry",e:"🧪",c:"#059669"},{n:"Maths",e:"🔢",c:"#d97706"},{n:"Biology",e:"🧬",c:"#ec4899"},{n:"English",e:"🔤",c:"#475569"},{n:"Computer Sc.",e:"💻",c:"#0891b2"}],
+  "12c":[{n:"Accountancy",e:"🧾",c:"#2563eb"},{n:"Business Studies",e:"💼",c:"#7c3aed"},{n:"Economics",e:"💰",c:"#059669"},{n:"English",e:"🔤",c:"#475569"},{n:"Maths",e:"🔢",c:"#d97706"},{n:"Informatics",e:"💻",c:"#0891b2"}],
+  "12a":[{n:"History",e:"🏛️",c:"#b45309"},{n:"Political Sc.",e:"⚖️",c:"#be185d"},{n:"Geography",e:"🗺️",c:"#0891b2"},{n:"Economics",e:"💰",c:"#059669"},{n:"English",e:"🔤",c:"#475569"},{n:"Sociology",e:"👥",c:"#7c3aed"},{n:"Psychology",e:"🧠",c:"#ec4899"},{n:"Hindi",e:"📖",c:"#dc2626"}],
+  "neet":[{n:"Physics",e:"⚡",c:"#2563eb"},{n:"Chemistry",e:"🧪",c:"#059669"},{n:"Botany",e:"🌱",c:"#16a34a"},{n:"Zoology",e:"🐾",c:"#ec4899"}],
+  "jee": [{n:"Physics",e:"⚡",c:"#2563eb"},{n:"Chemistry",e:"🧪",c:"#059669"},{n:"Maths",e:"🔢",c:"#d97706"}],
+  "jeeadv":[{n:"Physics",e:"⚡",c:"#2563eb"},{n:"Chemistry",e:"🧪",c:"#059669"},{n:"Maths",e:"🔢",c:"#d97706"}]
+};
+var GN = {"1":"Class 1","2":"Class 2","3":"Class 3","4":"Class 4","5":"Class 5","6":"Class 6","7":"Class 7","8":"Class 8","9":"Class 9","10":"Class 10","11s":"Class 11 Science","11c":"Class 11 Commerce","11a":"Class 11 Arts","12s":"Class 12 Science","12c":"Class 12 Commerce","12a":"Class 12 Arts","neet":"NEET","jee":"JEE Mains","jeeadv":"JEE Advanced"};
+var LN = {hi:"Hindi",en:"English",mr:"Marathi",bn:"Bengali",ta:"Tamil",te:"Telugu",gu:"Gujarati",kn:"Kannada",ml:"Malayalam",pa:"Punjabi",ur:"Urdu",or:"Odia"};
+
+/* ══════════════════════════════════
+   STATE
+══════════════════════════════════ */
+var KEY = '';
+var LANG = 'hi';   // default Hindi
+var GRADE = '10';
+var SUBJ = 'Science';
+var isPro = false;
+var used = 0;
+var FREE_LIMIT = 25;
+var qList = [], qi = 0, qScore = 0;
+var fList = [], fi = 0, fScore = 0;
+var notesTxt = '', schedTxt = '';
+var PRO_CODE = 'EDULEARN2024';
+
+/* ══════════════════════════════════
+   TOAST
+══════════════════════════════════ */
+var toastTimer = null;
+function toast(msg) {
+  var t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.opacity = '1';
+  t.style.transform = 'translateX(-50%) translateY(0)';
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function() {
+    t.style.opacity = '0';
+    t.style.transform = 'translateX(-50%) translateY(20px)';
+  }, 2200);
+}
+
+/* ══════════════════════════════════
+   SETUP / API KEY
+══════════════════════════════════ */
+function saveKey() {
+  var k = document.getElementById('keyInp').value.trim();
+  if (!k) { toast('⚠️ API Key daalo!'); return; }
+  if (!k.startsWith('AIza')) { toast('❌ Galat key format! AIza... se shuroo honi chahiye.'); return; }
+  KEY = k;
+  try { localStorage.setItem('el_key', k); } catch(e) {}
+  document.getElementById('setup').style.display = 'none';
+  toast('✅ API Key save ho gayi!');
+  initWelcomeMsg();
+}
+function skipKey() {
+  KEY = 'DEMO';
+  document.getElementById('setup').style.display = 'none';
+  initWelcomeMsg();
+}
+function openSettings() {
+  document.getElementById('keyInp').value = (KEY === 'DEMO' ? '' : KEY || '');
+  document.getElementById('setup').style.display = 'flex';
+  closeSB();
+}
+
+/* ══════════════════════════════════
+   GEMINI AI
+══════════════════════════════════ */
+function getPrompt(mode) {
+  var g = GN[GRADE] || 'Class 10';
+  var l = LN[LANG] || 'Hindi';
+  var s = SUBJ;
+
+  if (mode === 'tutor') {
+    return 'You are EduLearn AI Tutor for Indian students.\n' +
+      'CRITICAL: You MUST respond ONLY in ' + l + ' language. Do NOT use any other language.\n' +
+      'Grade: ' + g + ' | Subject: ' + s + '\n' +
+      'Rules:\n' +
+      '- Every single word of your response must be in ' + l + '\n' +
+      '- Use ## for headings, **word** for bold, - for bullet points\n' +
+      '- Give step by step explanations for Maths/Science\n' +
+      '- Add memory tricks and real-life examples\n' +
+      '- For NEET/JEE: include formulas and shortcuts\n' +
+      '- Be warm and encouraging';
+  }
+  if (mode === 'notes') {
+    return 'You are EduLearn notes generator.\n' +
+      'CRITICAL: Write ONLY in ' + l + ' language.\n' +
+      'Grade: ' + g + '\n' +
+      'Structure:\n## Introduction\n## Key Points\n## Detailed Explanation\n## Examples/Formulas\n## Summary\n## 3 Exam Questions\n' +
+      'Rules: **bold** important terms, add memory tricks, write only in ' + l;
+  }
+  if (mode === 'quiz') {
+    return 'You are a quiz maker. Return ONLY valid JSON, no other text.\n' +
+      'Format: {"questions":[{"q":"question text","options":["option1","option2","option3","option4"],"answer":0,"explanation":"brief reason"}]}\n' +
+      'Rules:\n' +
+      '- "answer" is 0-3 index of correct option\n' +
+      '- Do NOT add A) B) C) D) prefix in options\n' +
+      '- Write question and explanation in ' + l + '\n' +
+      '- Grade: ' + g + ', Subject: ' + s;
+  }
+  if (mode === 'flash') {
+    return 'You are a flashcard maker. Return ONLY valid JSON.\n' +
+      'Format: {"cards":[{"q":"short question or term","a":"clear answer"}]}\n' +
+      'Write in ' + l + '. Keep cards short and exam-focused. Grade: ' + g;
+  }
+  if (mode === 'sched') {
+    return 'You are a study planner. Write ONLY in ' + l + '.\n' +
+      'Make a practical weekly study schedule for ' + g + ' student.\n' +
+      'Include: daily timings, subject-wise time, revision slots, break time.\n' +
+      'Use emojis. Be motivating.';
+  }
+  if (mode === 'formula') {
+    return 'You are a formula reference. Write ONLY in ' + l + '.\n' +
+      'List all formulas, theorems and equations organized by subtopic.\n' +
+      'Add brief explanation for each. Grade: ' + g;
+  }
+  return '';
+}
+
+function callAI(userMsg, mode, wantJSON) {
+  return new Promise(function(resolve, reject) {
+    if (!KEY || KEY === 'DEMO') {
+      if (wantJSON) { resolve(null); return; }
+      resolve('⚠️ **API Key set nahi hai!**\n\n⚙️ Sidebar mein "API Settings" dabao aur apni Gemini key daalo.\n\nFree key: **aistudio.google.com** 🔑');
+      return;
+    }
+
+    var sysPrompt = getPrompt(mode);
+    var fullMsg = sysPrompt + '\n\nUser: ' + userMsg;
+    if (wantJSON) fullMsg += '\n\nReturn ONLY pure JSON. No markdown, no backticks, no extra text.';
+
+    fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash-latest:generateContent?key=' + KEY, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        contents: [{parts: [{text: fullMsg}]}],
+        generationConfig: {
+          temperature: wantJSON ? 0.1 : 0.7,
+          maxOutputTokens: wantJSON ? 3000 : 900
+        }
+      })
+    })
+    .then(function(r) {
+      if (!r.ok) {
+        return r.json().then(function(e) {
+          throw new Error(e.error ? e.error.message : 'HTTP ' + r.status);
+        });
+      }
+      return r.json();
+    })
+    .then(function(data) {
+      if (data.error) throw new Error(data.error.message);
+      var text = '';
+      if (data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts) {
+        text = data.candidates[0].content.parts[0].text || '';
+      }
+      text = text.trim();
+      if (wantJSON) {
+        text = text.replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/\s*```$/g, '').trim();
+        try {
+          resolve(JSON.parse(text));
+        } catch(e) {
+          reject(new Error('JSON parse failed: ' + e.message));
+        }
+      } else {
+        resolve(text);
+      }
+    })
+    .catch(function(e) { reject(e); });
+  });
+}
+
+/* ══════════════════════════════════
+   PLAN
+══════════════════════════════════ */
+function setPlan(pro) {
+  isPro = pro;
+  var badge = document.getElementById('sbBadge');
+  var pill = document.getElementById('topPill');
+  var up = document.getElementById('sbUp');
+  if (pro) {
+    badge.textContent = 'PRO'; badge.className = 'sb-badge badge-pr';
+    pill.textContent = '⭐ PRO'; pill.className = 'ppill pill-pr';
+    up.style.display = 'none';
+    document.getElementById('mainHero').className = 'hero hero-pr';
+    document.getElementById('heroTag').textContent = '⭐ PRO – Unlimited Learning';
+    document.getElementById('heroTitle').textContent = 'PRO User, Swagat! 🚀';
+    document.getElementById('heroSub').textContent = 'Unlimited AI · Sabhi Features · PDF Export';
+    document.getElementById('heroPro').style.display = 'none';
+    document.getElementById('limBadge').textContent = '∞ Unlimited';
+    document.getElementById('limBadge').className = 'lbadge lbpr';
+    ['lk1','lk2','lk3'].forEach(function(id) {
+      var el = document.getElementById(id); if (el) el.style.display = 'none';
+    });
+  } else {
+    updateLim();
+  }
+  renderStats();
+  renderQL();
+}
+function updateLim() {
+  if (isPro) return;
+  document.getElementById('limBadge').textContent = (FREE_LIMIT - used) + ' bache aaj';
+}
+function gateCheck(pg, el) { if (isPro) goPg(pg, el); else openMod(); }
+function openMod() { document.getElementById('modal').classList.add('on'); }
+function closeMod() { document.getElementById('modal').classList.remove('on'); }
+function selPlan(p) {
+  document.getElementById('pcM').classList.toggle('sel', p === 'm');
+  document.getElementById('pcY').classList.toggle('sel', p === 'y');
+}
+function doPro() {
+  alert('✅ PRO Activated!\n\nEnjoy karo! 🎉');
+  setPlan(true); closeMod();
+}
+function doCode() {
+  var c = document.getElementById('codeInp').value.trim().toUpperCase();
+  if (c === PRO_CODE) { setPlan(true); closeMod(); toast('🎉 PRO Activated!'); }
+  else toast('❌ Galat code!');
+}
+
+/* ══════════════════════════════════
+   NAV
+══════════════════════════════════ */
+function goPg(id, el) {
+  document.querySelectorAll('.pg').forEach(function(p) { p.classList.remove('on'); });
+  var pg = document.getElementById('pg-' + id);
+  if (pg) pg.classList.add('on');
+  document.querySelectorAll('.sb-item, .mn').forEach(function(i) { i.classList.remove('on'); });
+  if (el) el.classList.add('on');
+  var titles = {dash:'Dashboard',ai:'AI Tutor',notes:'Notes Generator',quiz:'Smart Quiz',flash:'Flashcards',sched:'Study Schedule',formula:'Formula Bank',prog:'My Progress'};
+  document.getElementById('pgTitle').textContent = titles[id] || id;
+  closeSB();
+}
+function openSB() {
+  document.getElementById('sb').classList.add('on');
+  document.getElementById('ovr').classList.add('on');
+}
+function closeSB() {
+  document.getElementById('sb').classList.remove('on');
+  document.getElementById('ovr').classList.remove('on');
+}
+
+/* ══ LANGUAGE CHANGE — FIXED ══ */
+function changeLang(val) {
+  LANG = val;  // update global variable
+  var name = LN[val] || val;
+  toast('🌐 Language: ' + name + ' ✅');
+  // Update AI subtitle
+  document.getElementById('aiSubLbl').textContent = SUBJ + ' · ' + GN[GRADE] + ' · ' + name;
+  // Language is now set — next AI call will use it
+}
+
+function changeGrade() {
+  GRADE = document.getElementById('gradeSel').value;
+  document.getElementById('gradeLbl').textContent = GN[GRADE];
+  renderSubjs();
+  updateDDs();
+  renderProg();
+  toast('📚 ' + GN[GRADE] + ' selected!');
+}
+
+/* ══════════════════════════════════
+   DASHBOARD
+══════════════════════════════════ */
+function renderStats() {
+  var items = [
+    {e:'🔥', n:'8 din', l:'Streak'},
+    {e:'📝', n: isPro ? '28' : '7',  l:'Notes'},
+    {e:'🧩', n: isPro ? '47' : '18', l:'Quizzes'},
+    {e:'🤖', n: isPro ? '∞' : (FREE_LIMIT - used) + '/din', l:'AI Sawaal'},
+  ];
+  document.getElementById('statsBox').innerHTML = items.map(function(i) {
+    return '<div class="stat"><span class="em">' + i.e + '</span><div class="num">' + i.n + '</div><div class="lbl">' + i.l + '</div></div>';
+  }).join('');
+}
+function renderQL() {
+  var cards = [
+    {e:'🤖',t:'AI Tutor',  d: isPro?'Unlimited':'25/din', c:'#6d28d9,#a855f7',  p:'ai',      pro:false},
+    {e:'📝',t:'Notes',     d:'Smart notes',               c:'#059669,#10b981',   p:'notes',   pro:false},
+    {e:'🧩',t:'Quiz',      d:'20 tak free',               c:'#2563eb,#06b6d4',   p:'quiz',    pro:false},
+    {e:'🃏',t:'Flashcards',d: isPro?'Revision':'PRO',     c:'#f59e0b,#ef4444',   p:'flash',   pro:true},
+    {e:'📅',t:'Schedule',  d: isPro?'AI plan':'PRO',       c:'#db2777,#ec4899',  p:'sched',   pro:true},
+    {e:'📐',t:'Formulas',  d: isPro?'Sab':'PRO',           c:'#0891b2,#06b6d4',  p:'formula', pro:true},
+  ];
+  document.getElementById('qlGrid').innerHTML = cards.map(function(c) {
+    return '<div class="ql" style="background:linear-gradient(135deg,' + c.c + ');" onclick="' + (c.pro && !isPro ? 'openMod()' : "goPg('" + c.p + "')") + '">' +
+      '<span class="qe">' + c.e + '</span>' +
+      '<div><div class="qt">' + c.t + '</div><div class="qs">' + c.d + '</div></div>' +
+      (c.pro && !isPro ? '<span class="ql-lock">PRO</span>' : '') +
+      '</div>';
+  }).join('');
+}
+function renderSubjs() {
+  var list = SUBJ_DATA[GRADE] || [];
+  document.getElementById('subjGrid').innerHTML = list.map(function(s) {
+    return '<div class="sc" style="border-top-color:' + s.c + ';" onclick="openInAI(\'' + s.n.replace(/'/g,'') + '\')">' +
+      '<span class="se">' + s.e + '</span>' +
+      '<div class="sn">' + s.n + '</div>' +
+      '<div class="sg">' + GN[GRADE] + '</div>' +
+      '<span class="sb2" style="background:' + s.c + ';">AI Poocho →</span>' +
+      '</div>';
+  }).join('');
+}
+function openInAI(name) {
+  SUBJ = name;
+  document.getElementById('aiSubLbl').textContent = name + ' · ' + GN[GRADE] + ' · ' + (LN[LANG] || 'Hindi');
+  goPg('ai');
+}
+function updateDDs() {
+  var opts = (SUBJ_DATA[GRADE] || []).map(function(s) { return '<option>' + s.n + '</option>'; }).join('');
+  ['nSubj','qSubj'].forEach(function(id) {
+    var el = document.getElementById(id); if (el) el.innerHTML = opts;
+  });
+}
+
+/* ══════════════════════════════════
+   AI TUTOR — CHAT
+══════════════════════════════════ */
+function addMsg(role, html) {
+  var box = document.getElementById('msgBox');
+  var d = document.createElement('div');
+  d.className = 'msg ' + (role === 'ai' ? 'ai' : 'me');
+  d.innerHTML = '<div class="mav">' + (role === 'ai' ? '🤖' : '👤') + '</div><div class="bub">' + html + '</div>';
+  box.appendChild(d);
+  box.scrollTop = box.scrollHeight;
+}
+function showTyping() {
+  var box = document.getElementById('msgBox');
+  var d = document.createElement('div');
+  d.id = 'typing'; d.className = 'msg ai';
+  d.innerHTML = '<div class="mav">🤖</div><div class="typing"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>';
+  box.appendChild(d);
+  box.scrollTop = box.scrollHeight;
+}
+function hideTyping() { var t = document.getElementById('typing'); if (t) t.remove(); }
+
+function doSend() {
+  if (!isPro && used >= FREE_LIMIT) {
+    addMsg('ai', '⚠️ Aaj ke ' + FREE_LIMIT + ' AI sawaal khatam ho gaye!<br><strong>PRO upgrade karo</strong> unlimited ke liye!');
+    setTimeout(openMod, 500);
+    return;
+  }
+  var inp = document.getElementById('chatInp');
+  var text = inp.value.trim();
+  if (!text) return;
+  inp.value = ''; inp.style.height = 'auto';
+  addMsg('me', esc(text));
+  if (!isPro) { used++; updateLim(); }
+  document.getElementById('sendBtn').disabled = true;
+  showTyping();
+  callAI(text, 'tutor', false).then(function(reply) {
+    hideTyping();
+    addMsg('ai', toHTML(reply));
+  }).catch(function(e) {
+    hideTyping();
+    var msg = e.message || '';
+    if (msg.toLowerCase().indexOf('key') >= 0 || msg.indexOf('400') >= 0 || msg.indexOf('403') >= 0) {
+      addMsg('ai', '❌ <strong>API Key galat hai!</strong><br><br>⚙️ Sidebar → "API Settings" → Sahi key daalo!');
+    } else {
+      addMsg('ai', '⚠️ Error: ' + esc(msg) + '<br>Internet check karo aur dobara try karo.');
+    }
+  }).then(function() {
+    document.getElementById('sendBtn').disabled = false;
+  });
+}
+
+function doChip(btn) {
+  document.getElementById('chatInp').value = btn.textContent;
+  doSend();
+}
+
+function quickAsk(type) {
+  var g = GN[GRADE], s = SUBJ;
+  var map = {
+    simple:  s + ' ka ek important concept bilkul simple mein samjhao — ' + g + ' level ke liye.',
+    steps:   s + ' ka ek step-by-step solved example dikhao — ' + g + ' level.',
+    example: s + ' se 3 real-life examples do jo ' + g + ' students samajh sakein.',
+    trick:   s + ' ke important topics ke liye memory tricks aur mnemonics batao.',
+    exam:    s + ' mein ' + g + ' ke top 5 exam questions aur unke answers do.'
+  };
+  document.getElementById('chatInp').value = map[type];
+  doSend();
+}
+
+function initWelcomeMsg() {
+  var box = document.getElementById('msgBox');
+  box.innerHTML = '';
+  addMsg('ai',
+    '<p>Namaste! Main <strong>EduLearn AI Tutor</strong> hoon 🎓</p>' +
+    '<p>Main in sab mein help karta hoon:</p>' +
+    '<ul>' +
+    '<li><strong>Maths</strong> — Class 1 se JEE Advanced tak</li>' +
+    '<li><strong>Science</strong> — Physics, Chemistry, Biology</li>' +
+    '<li><strong>Social Science</strong> — History, Geography, Civics</li>' +
+    '<li><strong>Commerce</strong> — Accountancy, Economics, Business</li>' +
+    '<li><strong>English, Hindi</strong> — Grammar, Writing</li>' +
+    '<li><strong>NEET, JEE</strong> — Formulas, Shortcuts</li>' +
+    '</ul>' +
+    '<p>Jo language select ki hai usi mein jawab dunga! 🚀</p>'
+  );
+}
+
+/* ══════════════════════════════════
+   NOTES
+══════════════════════════════════ */
+function doNotes() {
+  var topic = document.getElementById('nTopic').value.trim();
+  var subj  = document.getElementById('nSubj').value;
+  var type  = document.getElementById('nType').value;
+  var extra = document.getElementById('nExtra').value.trim();
+  if (!topic) { toast('⚠️ Topic daalo!'); return; }
+  if (!isPro && (type === 'formula' || type === 'mcq')) { openMod(); return; }
+  var tmap = {detailed:'Detailed comprehensive', summary:'Quick 1-page summary', keypoints:'Key bullet points only', exam:'Exam-ready with practice questions', formula:'All formulas and theorems', mcq:'Notes plus 5 MCQ questions'};
+  var prompt = '"' + topic + '" ke baare mein ' + tmap[type] + ' notes banao. Subject: ' + subj + ', Grade: ' + GN[GRADE] + (extra ? '. Extra: ' + extra : '');
+  var btn = document.getElementById('nBtn');
+  btn.disabled = true; btn.textContent = '⏳ Ban raha hai...';
+  document.getElementById('nOut').innerHTML = '<div class="nemp"><div class="typing" style="margin:0 auto;"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div><span>Notes ban rahe hain...</span></div>';
+  callAI(prompt, 'notes', false).then(function(result) {
+    notesTxt = result;
+    document.getElementById('nOut').innerHTML = toHTML(result);
+    document.getElementById('nActs').style.display = 'flex';
+    document.getElementById('nBadge').textContent = subj + ' · ' + GN[GRADE];
+  }).catch(function() {
+    document.getElementById('nOut').innerHTML = '<p style="color:var(--r);padding:12px;">⚠️ Error. Internet check karo.</p>';
+  }).then(function() {
+    btn.disabled = false; btn.textContent = '✨ Notes Banao';
+  });
+}
+function printNotes() {
+  var topic = document.getElementById('nTopic').value || 'Notes';
+  var w = window.open('','_blank');
+  w.document.write('<!DOCTYPE html><html><head><title>' + esc(topic) + '</title>' +
+    '<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=Baloo+2:wght@700;900&display=swap" rel="stylesheet"/>' +
+    '<style>body{font-family:Nunito,sans-serif;padding:24px;max-width:750px;margin:0 auto;font-size:14px;color:#1e1b4b;}' +
+    '.hdr{background:linear-gradient(135deg,#4c1d95,#6d28d9);color:#fff;padding:16px 20px;border-radius:10px;margin-bottom:16px;}' +
+    '.hdr h1{font-family:"Baloo 2",cursive;font-size:1.3rem;margin-bottom:2px;}.hdr p{font-size:.7rem;opacity:.7;}' +
+    'h2,h3{font-family:"Baloo 2",cursive;color:#6d28d9;}h2{border-bottom:2px solid #ede9fe;padding-bottom:3px;margin-top:13px;}' +
+    'ul,ol{padding-left:14px;}li{margin:3px 0;}strong{color:#4c1d95;}p{margin:4px 0;}' +
+    '.ft{margin-top:18px;font-size:.65rem;color:#9ca3af;text-align:center;border-top:1px solid #e5e7eb;padding-top:6px;}' +
+    '@media print{body{padding:8px;}}</style></head><body>' +
+    '<div class="hdr"><h1>📚 ' + esc(topic) + '</h1><p>EduLearn · ' + (document.getElementById('nSubj').value||'') + ' · ' + GN[GRADE] + '</p></div>' +
+    toHTML(notesTxt) +
+    '<div class="ft">EduLearn – Smart AI Learning</div></body></html>');
+  w.document.close(); setTimeout(function() { w.print(); }, 400);
+}
+function copyNotes() {
+  navigator.clipboard.writeText(notesTxt)
+    .then(function() { toast('✅ Copy ho gaya!'); })
+    .catch(function() { toast('Manual copy karo'); });
+}
+function notes2ai() {
+  document.getElementById('chatInp').value = document.getElementById('nTopic').value + ' ke baare mein aur detail mein samjhao';
+  goPg('ai'); doSend();
+}
+function notes2quiz() {
+  document.getElementById('qTopic').value = document.getElementById('nTopic').value;
+  goPg('quiz');
+}
+
+/* ══════════════════════════════════
+   QUIZ
+══════════════════════════════════ */
+function doQuiz() {
+  var topic = document.getElementById('qTopic').value.trim();
+  var subj  = document.getElementById('qSubj').value;
+  var count = parseInt(document.getElementById('qCount').value);
+  var diff  = document.getElementById('qDiff').value;
+  if (!topic) { toast('⚠️ Topic daalo!'); return; }
+  if (!isPro && (count > 20 || diff === 'neet_jee')) { openMod(); return; }
+  var btn = document.getElementById('qBtn');
+  btn.disabled = true; btn.textContent = '⏳ Ban raha hai...';
+  document.getElementById('qArea').innerHTML = '';
+  document.getElementById('qResult').innerHTML = '';
+  var prompt = '"' + topic + '" pe exactly ' + count + ' MCQ questions. Subject: ' + subj + ', Difficulty: ' + diff;
+  callAI(prompt, 'quiz', true).then(function(data) {
+    if (!data) { toast('⚠️ API Key daalo pehle!'); return; }
+    qList = Array.isArray(data.questions) ? data.questions : [];
+    if (!qList.length) { toast('⚠️ Questions nahi mile. Dobara try karo.'); return; }
+    qi = 0; qScore = 0;
+    document.getElementById('quizSetup').style.display = 'none';
+    renderQ();
+  }).catch(function(e) {
+    toast('⚠️ Error: ' + (e.message||'Try again'));
+  }).then(function() {
+    btn.disabled = false; btn.textContent = '🧩 Quiz Shuru Karo';
+  });
+}
+function renderQ() {
+  if (qi >= qList.length) { showScore(); return; }
+  var q = qList[qi];
+  var pct = (qi / qList.length) * 100;
+  var opts = Array.isArray(q.options) ? q.options : [];
+  document.getElementById('qArea').innerHTML =
+    '<div class="qcard">' +
+    '<div class="qprog"><div class="qpf" style="width:' + pct + '%"></div></div>' +
+    '<div class="qnum">Sawaal ' + (qi+1) + ' / ' + qList.length + '</div>' +
+    '<div class="qtxt">' + esc(q.q || '') + '</div>' +
+    '<div class="qopts">' +
+    opts.map(function(o, i) {
+      return '<button class="qopt" id="qo' + i + '" onclick="pickOpt(' + i + ',' + q.answer + ',this)">' +
+        '<span class="ol">' + 'ABCD'[i] + '</span>' + esc(String(o)) + '</button>';
+    }).join('') +
+    '</div>' +
+    '<div class="qfb" id="qFB"></div>' +
+    '</div>';
+}
+function pickOpt(chosen, correct, btn) {
+  // Disable all options
+  var opts = document.querySelectorAll('.qopt');
+  opts.forEach(function(o) { o.disabled = true; });
+  var correctEl = document.getElementById('qo' + correct);
+  var fb = document.getElementById('qFB');
+  if (chosen === correct) {
+    btn.classList.add('ok');
+    qScore++;
+    fb.style.cssText = 'display:block;background:#d1fae5;color:#065f46;padding:8px 11px;border-radius:8px;font-weight:700;font-size:.77rem;margin-top:8px;';
+    fb.textContent = '✅ Bilkul Sahi! ' + (qList[qi].explanation || '');
+  } else {
+    btn.classList.add('ng');
+    if (correctEl) correctEl.classList.add('ok');
+    fb.style.cssText = 'display:block;background:#fee2e2;color:#991b1b;padding:8px 11px;border-radius:8px;font-weight:700;font-size:.77rem;margin-top:8px;';
+    fb.textContent = '❌ Galat! Sahi: ' + esc(String(qList[qi].options && qList[qi].options[correct] || '')) + '. ' + (qList[qi].explanation || '');
+  }
+  setTimeout(function() { qi++; renderQ(); }, 2000);
+}
+function showScore() {
+  var pct = Math.round(qScore / qList.length * 100);
+  var msg = pct >= 90 ? '🏆 Zabardast!' : pct >= 75 ? '🌟 Bahut Acha!' : pct >= 60 ? '👍 Theek Hai!' : '📚 Aur Mehnat Karo!';
+  document.getElementById('qArea').innerHTML = '';
+  document.getElementById('qResult').innerHTML =
+    '<div style="background:linear-gradient(135deg,#4c1d95,#a855f7);border-radius:14px;padding:24px;text-align:center;color:#fff;">' +
+    '<div style="font-family:\'Baloo 2\',cursive;font-size:2.8rem;font-weight:900;">' + pct + '%</div>' +
+    '<h2 style="font-family:\'Baloo 2\',cursive;margin:4px 0;">' + msg + '</h2>' +
+    '<p style="opacity:.78;margin-bottom:14px;">' + qScore + ' / ' + qList.length + ' sahi</p>' +
+    '<div style="display:flex;gap:7px;justify-content:center;flex-wrap:wrap;">' +
+    '<button onclick="qi=0;qScore=0;document.getElementById(\'qResult\').innerHTML=\'\';renderQ();" style="padding:7px 14px;border-radius:100px;background:#fff;color:#4c1d95;border:none;font-weight:800;font-size:.78rem;cursor:pointer;font-family:\'Nunito\',sans-serif;">🔄 Dobara</button>' +
+    '<button onclick="document.getElementById(\'qResult\').innerHTML=\'\';document.getElementById(\'quizSetup\').style.display=\'block\';" style="padding:7px 14px;border-radius:100px;background:rgba(255,255,255,.14);color:#fff;border:2px solid rgba(255,255,255,.28);font-weight:800;font-size:.78rem;cursor:pointer;font-family:\'Nunito\',sans-serif;">+ Naya Quiz</button>' +
+    '<button onclick="showReview();" style="padding:7px 14px;border-radius:100px;background:rgba(255,255,255,.08);color:#fff;border:2px solid rgba(255,255,255,.18);font-weight:800;font-size:.78rem;cursor:pointer;font-family:\'Nunito\',sans-serif;">📖 Review</button>' +
+    '</div></div>';
+}
+function showReview() {
+  document.getElementById('qResult').innerHTML =
+    '<div class="qcard" style="max-height:70vh;overflow-y:auto;">' +
+    '<h2 style="font-family:\'Baloo 2\',cursive;margin-bottom:10px;font-size:.98rem;">📖 Answers Review</h2>' +
+    qList.map(function(q, i) {
+      return '<div style="margin-bottom:10px;padding:9px;background:var(--bg);border-radius:8px;">' +
+        '<div style="font-weight:800;font-size:.81rem;margin-bottom:2px;">' + (i+1) + '. ' + esc(q.q||'') + '</div>' +
+        '<div style="color:var(--g);font-weight:700;font-size:.78rem;">✅ ' + esc(String(q.options && q.options[q.answer] || '')) + '</div>' +
+        '<div style="font-size:.72rem;color:var(--mu);margin-top:2px;">' + esc(q.explanation||'') + '</div>' +
+        '</div>';
+    }).join('') +
+    '<button onclick="document.getElementById(\'qResult\').innerHTML=\'\';document.getElementById(\'quizSetup\').style.display=\'block\';" class="btnp" style="margin-top:8px;">+ Naya Quiz</button>' +
+    '</div>';
+}
+
+/* ══════════════════════════════════
+   FLASHCARDS
+══════════════════════════════════ */
+function doFlash() {
+  var topic = document.getElementById('fTopic').value.trim();
+  var count = document.getElementById('fCount').value;
+  if (!topic) { toast('⚠️ Topic daalo!'); return; }
+  var btn = document.getElementById('fBtn');
+  btn.disabled = true; btn.textContent = '⏳ Ban raha hai...';
+  callAI('"' + topic + '" pe exactly ' + count + ' flashcards. Grade: ' + GN[GRADE], 'flash', true).then(function(data) {
+    if (!data) { toast('⚠️ API Key daalo!'); return; }
+    fList = Array.isArray(data.cards) ? data.cards : [];
+    fi = 0; fScore = 0;
+    showFlash();
+  }).catch(function(e) { toast('⚠️ ' + (e.message||'Error')); })
+  .then(function() { btn.disabled = false; btn.textContent = '🃏 Flashcards Banao'; });
+}
+function showFlash() {
+  var area = document.getElementById('fArea');
+  area.style.display = 'block';
+  if (fi >= fList.length) {
+    area.innerHTML =
+      '<div style="text-align:center;padding:28px;background:var(--sur);border-radius:14px;box-shadow:var(--sh);">' +
+      '<div style="font-size:2.4rem;">🎉</div>' +
+      '<h2 style="font-family:\'Baloo 2\',cursive;color:var(--p);margin:7px 0;">Mast kiya!</h2>' +
+      '<p style="color:var(--mu);margin-bottom:12px;">' + fScore + ' / ' + fList.length + ' yaad the!</p>' +
+      '<button class="btnp" style="max-width:160px;margin:0 auto;" onclick="fi=0;fScore=0;showFlash();">🔄 Dobara Karo</button>' +
+      '</div>';
+    return;
+  }
+  var c = fList[fi];
+  area.innerHTML =
+    '<div style="text-align:center;margin-bottom:8px;"><span style="font-weight:800;font-size:.8rem;color:var(--mu);">Card ' + (fi+1) + ' / ' + fList.length + ' · ✅ ' + fScore + ' yaad</span></div>' +
+    '<div class="fcard" id="fc" onclick="document.getElementById(\'fc\').classList.toggle(\'flip\');">' +
+    '<div class="finner">' +
+    '<div class="cface cfr"><h3>' + esc(c.q||'') + '</h3><p>👆 Tap karke ulto</p></div>' +
+    '<div class="cface cbk"><h3>Answer</h3><p>' + esc(c.a||'') + '</p></div>' +
+    '</div></div>' +
+    '<div class="fnav">' +
+    '<button class="fnb no" onclick="fi++;showFlash();">✗ Nahi Pata</button>' +
+    '<button class="fnb yes" onclick="fi++;fScore++;showFlash();">✓ Pata Hai!</button>' +
+    '</div>';
+}
+
+/* ══════════════════════════════════
+   SCHEDULE
+══════════════════════════════════ */
+function doSched() {
+  var hrs   = document.getElementById('sHrs').value;
+  var goal  = document.getElementById('sGoal').value || GN[GRADE];
+  var weak  = document.getElementById('sWeak').value;
+  var extra = document.getElementById('sExtra').value;
+  var subjs = (SUBJ_DATA[GRADE] || []).map(function(s) { return s.n; }).join(', ');
+  var prompt = 'Student: ' + GN[GRADE] + ', Goal: ' + goal + ', Daily: ' + hrs + ' hrs, Subjects: ' + subjs + (weak ? ', Weak: ' + weak : '') + (extra ? ', Notes: ' + extra : '');
+  var btn = document.getElementById('sBtn');
+  btn.disabled = true; btn.textContent = '⏳ Ban raha hai...';
+  document.getElementById('sOut').innerHTML = '<p style="color:var(--mu);">🤖 Schedule ban raha hai...</p>';
+  callAI(prompt, 'sched', false).then(function(result) {
+    schedTxt = result;
+    document.getElementById('sOut').innerHTML = toHTML(result);
+    document.getElementById('sPrint').style.display = 'block';
+  }).catch(function() {
+    document.getElementById('sOut').innerHTML = '<p style="color:var(--r);">⚠️ Error.</p>';
+  }).then(function() { btn.disabled = false; btn.textContent = '📅 Schedule Banao'; });
+}
+function printSched() {
+  var w = window.open('','_blank');
+  w.document.write('<!DOCTYPE html><html><head><title>Study Schedule</title>' +
+    '<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=Baloo+2:wght@700;900&display=swap" rel="stylesheet"/>' +
+    '<style>body{font-family:Nunito,sans-serif;padding:24px;max-width:750px;margin:0 auto;font-size:14px;}' +
+    '.hdr{background:linear-gradient(135deg,#4c1d95,#a855f7);color:#fff;padding:14px 18px;border-radius:10px;margin-bottom:16px;}' +
+    '.hdr h1{font-family:"Baloo 2",cursive;font-size:1.3rem;}h2,h3{font-family:"Baloo 2",cursive;color:#6d28d9;}' +
+    'ul,ol{padding-left:14px;}li{margin:3px 0;}strong{color:#4c1d95;}p{margin:4px 0;}' +
+    '.ft{margin-top:18px;font-size:.65rem;color:#9ca3af;text-align:center;border-top:1px solid #e5e7eb;padding-top:6px;}' +
+    '@media print{body{padding:8px;}}</style></head><body>' +
+    '<div class="hdr"><h1>📅 Mera Study Schedule</h1><p style="opacity:.7;font-size:.73rem;">' + GN[GRADE] + ' · EduLearn PRO</p></div>' +
+    toHTML(schedTxt) +
+    '<div class="ft">EduLearn PRO – AI Study Planner</div></body></html>');
+  w.document.close(); setTimeout(function() { w.print(); }, 400);
+}
+
+/* ══════════════════════════════════
+   FORMULA BANK
+══════════════════════════════════ */
+function doFormula() {
+  var topic = document.getElementById('fmTopic').value.trim();
+  if (!topic) { toast('⚠️ Topic daalo!'); return; }
+  var btn = document.getElementById('fmBtn');
+  btn.disabled = true; btn.textContent = '⏳';
+  document.getElementById('fmOut').innerHTML = '<p style="color:var(--mu);text-align:center;padding:16px 0;">📐 Formulas aa rahe hain...</p>';
+  callAI('"' + topic + '" ke sabhi formulas, theorems. Grade: ' + GN[GRADE], 'formula', false).then(function(result) {
+    document.getElementById('fmOut').innerHTML = toHTML(result);
+  }).catch(function() {
+    document.getElementById('fmOut').innerHTML = '<p style="color:var(--r);">⚠️ Error.</p>';
+  }).then(function() { btn.disabled = false; btn.textContent = '📐 Get'; });
+}
+
+/* ══════════════════════════════════
+   PROGRESS
+══════════════════════════════════ */
+function renderProg() {
+  var list = SUBJ_DATA[GRADE] || [];
+  var days = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  document.getElementById('progGrid').innerHTML =
+    '<div class="pcard">' +
+    '<h3>📈 Subject Progress — ' + GN[GRADE] + '</h3>' +
+    list.map(function(s) {
+      var p = 55 + Math.floor(Math.random() * 38);
+      return '<div class="pi"><div class="pirow"><span class="pin">' + s.e + ' ' + s.n + '</span><span class="pip">' + p + '%</span></div>' +
+        '<div class="pibar"><div class="pifill" style="background:' + s.c + ';width:' + p + '%;"></div></div></div>';
+    }).join('') +
+    '</div>' +
+    '<div class="pcard"><h3>🏆 Achievements</h3>' +
+    '<div style="display:flex;flex-wrap:wrap;gap:7px;">' +
+    [['🔥','Streak 8','#f59e0b'],['📝','Notes Pro','#2563eb'],['🧩','Quiz Champ','#10b981'],['🌟','Star Student','#ec4899']].concat(
+      isPro ? [['⭐','PRO Member','#6d28d9'],['🃏','Flash King','#059669']] : []
+    ).map(function(a) {
+      return '<div style="background:' + a[2] + '14;border:1.5px solid ' + a[2] + '30;border-radius:8px;padding:7px;text-align:center;flex:1;min-width:58px;">' +
+        '<div style="font-size:1.2rem;">' + a[0] + '</div>' +
+        '<div style="font-size:.58rem;font-weight:800;color:' + a[2] + ';">' + a[1] + '</div></div>';
+    }).join('') +
+    '</div>' +
+    (!isPro ? '<div onclick="openMod()" style="margin-top:9px;padding:7px;background:var(--pl);border-radius:8px;font-size:.69rem;color:var(--p);text-align:center;cursor:pointer;font-weight:700;">🔒 PRO mein aur achievements!</div>' : '') +
+    '</div>' +
+    '<div class="pcard" style="grid-column:1/-1;"><h3>📅 Weekly Study</h3>' +
+    '<div style="display:flex;align-items:flex-end;gap:5px;height:82px;margin-top:8px;">' +
+    days.map(function(d) {
+      var h = 20 + Math.floor(Math.random() * 56);
+      return '<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;">' +
+        '<div style="width:100%;border-radius:4px 4px 0 0;height:' + h + 'px;background:linear-gradient(to top,var(--p),#a855f7);opacity:.76;"></div>' +
+        '<div style="font-size:.59rem;color:var(--mu);font-weight:700;">' + d + '</div></div>';
+    }).join('') +
+    '</div></div>';
+}
+
+/* ══════════════════════════════════
+   UTILS — MARKDOWN TO HTML
+══════════════════════════════════ */
+function esc(s) {
+  return String(s)
+    .replace(/&/g,'&amp;')
+    .replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;');
+}
+function toHTML(raw) {
+  if (!raw) return '';
+  var t = String(raw);
+  // Escape HTML
+  t = t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  // Headings
+  t = t.replace(/^### (.+)$/gm,'<h3>$1</h3>');
+  t = t.replace(/^## (.+)$/gm,'<h2>$1</h2>');
+  t = t.replace(/^# (.+)$/gm,'<h2>$1</h2>');
+  // Bold, italic, code
+  t = t.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');
+  t = t.replace(/\*(.+?)\*/g,'<em>$1</em>');
+  t = t.replace(/`(.+?)`/g,'<code>$1</code>');
+  // HR
+  t = t.replace(/^---$/gm,'<hr/>');
+  // Lists
+  var lines = t.split('\n');
+  var out = [];
+  var inList = false;
+  for (var i = 0; i < lines.length; i++) {
+    var line = lines[i];
+    var isLi = /^[-•*] (.+)$/.test(line);
+    if (isLi) {
+      if (!inList) { out.push('<ul>'); inList = true; }
+      out.push('<li>' + line.replace(/^[-•*] /, '') + '</li>');
+    } else {
+      if (inList) { out.push('</ul>'); inList = false; }
+      out.push(line);
+    }
+  }
+  if (inList) out.push('</ul>');
+  t = out.join('\n');
+  // Newlines to breaks
+  t = t.replace(/\n\n+/g,'<br/><br/>');
+  t = t.replace(/\n/g,'<br/>');
+  return t;
+}
+
+/* ══════════════════════════════════
+   INIT
+══════════════════════════════════ */
+window.onload = function() {
+  // Load saved API key
+  try {
+    var saved = localStorage.getItem('el_key');
+    if (saved && saved.startsWith('AIza')) {
+      KEY = saved;
+      document.getElementById('setup').style.display = 'none';
+    }
+  } catch(e) {}
+
+  // Defaults
+  LANG = 'hi';
+  GRADE = '10';
+  document.getElementById('langSel').value = 'hi';
+  document.getElementById('gradeSel').value = '10';
+
+  // Init UI
+  setPlan(false);
+  renderSubjs();
+  updateDDs();
+  renderProg();
+  initWelcomeMsg();
+
+  // Chat textarea auto-resize
+  var ci = document.getElementById('chatInp');
+  ci.addEventListener('input', function() {
+    this.style.height = 'auto';
+    this.style.height = Math.min(this.scrollHeight, 84) + 'px';
+  });
+};
+</script>
+</body>
+</html>
